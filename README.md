@@ -6,7 +6,7 @@ Kevin 的每日研經筆記：每天跟著三份靈修材料讀經——《晨�
 - 每篇都附原影片的 YouTube 連結，歡迎點進去聽講員完整的分享。
 - Threads：[@unclekevin777](https://www.threads.net/@unclekevin777)
 
-網站透過 GitHub Pages 發布，手機和電腦都能讀。首頁是 `index.html`；全本聖經在 `bible.html`，經文依書卷分檔放在 `bible/` 資料夾，閱讀時按需載入。
+網站透過 GitHub Pages 發布，手機和電腦都能讀。首頁是 `index.html`；全本聖經在 `bible.html`，可以切換只有中文、中英對照或只有英文；中文經文依書卷分檔放在 `bible/` 資料夾，英文經文（World English Bible，公共領域）放在 `bible-en/` 資料夾，閱讀時按需載入。
 
 ## 目前內容
 
@@ -14,7 +14,7 @@ Kevin 的每日研經筆記：每天跟著三份靈修材料讀經——《晨�
 - 《聖經旅行團》11 篇（2026-12-12 ep.711 ～ 2026-12-23 ep.722）
 - 《活潑的生命》7 篇（2026-12-17 ～ 2026-12-23）
 - 共 29 篇
-- 繁體中文和合本聖經全本：66 卷、1,189 章（`bible.html`）
+- 繁體中文和合本聖經全本：66 卷、1,189 章（`bible.html`），可中英對照英文 World English Bible（WEB，公共領域）
 
 ## 更新方式
 
