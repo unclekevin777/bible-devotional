@@ -12,7 +12,7 @@
 header{padding:28px 0 8px}.kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:.9rem}
 h1{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-size:2.2rem;margin:.15em 0}
 .lede{color:#4c4438}.meta{color:var(--muted);font-size:.92rem}
-.series-note{color:var(--muted);font-size:.92rem;margin:.2em 0}
+.series-note{color:var(--muted);font-size:.92rem;margin:.4em 0;padding-left:1.2em}.series-note li{margin:.15em 0}
 .controls{position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
 input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:var(--card)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -66,7 +66,7 @@ function home(){
   const latest=ENTRIES.filter(e=>e.date===LATEST);
   let h=`<header><div class="kicker">Kevin 的每日研經筆記</div><h1>讀經靈修心得</h1>
   <p class="lede">每天三份：清晨的《晨星時光》、跟著進度走的《聖經旅行團》、逐節講解的《活潑的生命》。把每天讀到的經文重點和默想記下來，分享給也想親近神話語的朋友。願神的話，陪你走今天的路。</p>
-  <p class="series-note">《晨星時光》是夏凱納靈糧堂的每日晨禱靈修，讀經進度依照台灣讀經會《每日研經釋義》。《聖經旅行團》是旌旗教會發起的三年讀經之旅。《活潑的生命》進度依照推喇奴書房的《活潑的生命》靈修月刊，我採用二重靈糧堂蔡金龍牧師的逐節解經版本。</p>
+  <ul class="series-note"><li>《晨星時光》：夏凱納靈糧堂每日晨禱靈修，進度依照台灣讀經會《每日研經釋義》</li><li>《聖經旅行團》：旌旗教會發起的三年讀經之旅</li><li>《活潑的生命》：進度依照推喇奴書房《活潑的生命》靈修月刊，我採用二重靈糧堂蔡金龍牧師的逐節解經版本</li></ul>
   <p class="meta">經文引用繁體中文和合本 ・ Threads <a href="https://www.threads.net/@unclekevin777" target="_blank" rel="noopener">@unclekevin777</a></p></header>
   <a class="bible-entry" href="bible.html"><span><strong>聖經</strong><small>繁體中文和合本全本・舊約 39 卷、新約 27 卷</small></span><span class="arrow" aria-hidden="true">→</span></a>
   <div class="controls"><input type="search" id="q" placeholder="搜尋經文、主題或關鍵字，例如：路得記、瑪拉基書、hesed" value="${esc(query)}">
