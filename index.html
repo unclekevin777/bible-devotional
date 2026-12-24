@@ -38,6 +38,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margi
 .article a{color:var(--accent);word-break:break-all}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
 .bar button,.bar a.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.92rem;cursor:pointer;color:var(--ink);text-decoration:none}
+.bible-entry{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#f3e9d5;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0 4px;color:inherit;text-decoration:none}.bible-entry:hover{border-color:var(--accent)}.bible-entry strong{display:block;font-family:"Songti TC","PMingLiU",serif;font-size:1.3rem}.bible-entry small{color:#4c4438}.bible-entry .arrow{color:var(--accent);font-size:1.4rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -65,6 +66,7 @@ function home(){
   let h=`<header><div class="kicker">Kevin 的每日研經筆記</div><h1>讀經靈修心得</h1>
   <p class="lede">每天三份：清晨的《晨星時光》、跟著進度走的《聖經旅行團》、逐節講解的《活潑的生命》。把每天讀到的經文重點和默想記下來，分享給也想親近神話語的朋友。願神的話，陪你走今天的路。</p>
   <p class="meta">經文引用繁體中文和合本 ・ Threads <a href="https://www.threads.net/@unclekevin777" target="_blank" rel="noopener">@unclekevin777</a></p></header>
+  <a class="bible-entry" href="bible.html"><span><strong>聖經</strong><small>繁體中文和合本全本・舊約 39 卷、新約 27 卷</small></span><span class="arrow" aria-hidden="true">→</span></a>
   <div class="controls"><input type="search" id="q" placeholder="搜尋經文、主題或關鍵字，例如：路得記、瑪拉基書、hesed" value="${esc(query)}">
   <div class="filters">${["全部",...SERIES].map(s=>`<button data-f="${s}" class="${filter===s?'on':''}">${s==="全部"?"全部":`《${s}》`}</button>`).join('')}</div></div>`;
   if(!query&&filter==="全部"){

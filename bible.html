@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聖經｜讀經靈修心得</title>
+<meta name="description" content="繁體中文和合本聖經全本，舊約 39 卷、新約 27 卷，逐章逐節閱讀。">
+<style>
+:root{--bg:#faf6ef;--card:#fffdf8;--ink:#2b2620;--muted:#7a6f60;--line:#e7dcc9;--accent:#9a5b1e;--fs:1.08rem}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+header{padding:24px 0 8px}.kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:.9rem}
+h1{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-size:2.2rem;margin:.15em 0}
+.lede{color:#4c4438}.meta{color:var(--muted);font-size:.92rem}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.bar button,.bar a.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.92rem;cursor:pointer;color:var(--ink);text-decoration:none}
+.bar button:disabled{opacity:.45;cursor:default}
+.controls{position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
+.pickers{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}
+label{font-size:.88rem;color:var(--muted);font-weight:700}
+select{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:1rem}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.tools button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.92rem;cursor:pointer;color:var(--ink)}
+.tools button:disabled{opacity:.45;cursor:default}
+.tools .spacer{flex:1}
+.reader{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-top:18px}
+.reader h2{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-size:1.7rem;line-height:1.4;margin:.1em 0 .7em}
+.verses{font-size:var(--fs);line-height:1.95}
+.verse{margin:.72em 0}.verse sup{color:var(--accent);font-size:.68em;font-weight:700;margin-right:.45em;vertical-align:super}
+.status{color:var(--muted);text-align:center;padding:42px 0}
+.bottom-nav{display:flex;gap:8px;justify-content:space-between;margin-top:16px}
+.bottom-nav button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 12px;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.bottom-nav button:disabled{opacity:.45;cursor:default}
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+@media (max-width:480px){.pickers{grid-template-columns:minmax(0,1fr) 96px}.reader{padding:20px 16px}h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bar"><a class="btn" href="index.html">← 回首頁</a></div>
+    <div class="kicker">Kevin 的每日研經筆記</div>
+    <h1>聖經</h1>
+    <p class="lede">繁體中文和合本全本：舊約 39 卷、新約 27 卷。選一卷、選一章，慢慢讀，讓神的話陪你走今天的路。</p>
+    <p class="meta">共 66 卷、1,189 章</p>
+  </header>
+
+  <div class="controls" aria-label="選擇經文">
+    <div class="pickers">
+      <label>書卷<select id="book" aria-label="選擇書卷"></select></label>
+      <label>章<select id="chapter" aria-label="選擇章"></select></label>
+    </div>
+    <div class="tools">
+      <button id="prev" type="button">← 上一章</button>
+      <button id="next" type="button">下一章 →</button>
+      <span class="spacer"></span>
+      <button id="smaller" type="button" aria-label="縮小字體">字體－</button>
+      <button id="bigger" type="button" aria-label="放大字體">字體＋</button>
+    </div>
+  </div>
+
+  <main id="reader" class="reader" aria-live="polite"><p class="status">經文載入中…</p></main>
+  <div class="bottom-nav">
+    <button id="prev-bottom" type="button">← 上一章</button>
+    <button id="next-bottom" type="button">下一章 →</button>
+  </div>
+
+  <footer>經文：繁體中文和合本<br>讀經靈修心得 ・ Kevin（Threads @unclekevin777）</footer>
+</div>
+<script>
+const BOOKS=[{"id":"GEN","name":"創世記","chapters":50,"testament":"old"},{"id":"EXO","name":"出埃及記","chapters":40,"testament":"old"},{"id":"LEV","name":"利未記","chapters":27,"testament":"old"},{"id":"NUM","name":"民數記","chapters":36,"testament":"old"},{"id":"DEU","name":"申命記","chapters":34,"testament":"old"},{"id":"JOS","name":"約書亞記","chapters":24,"testament":"old"},{"id":"JDG","name":"士師記","chapters":21,"testament":"old"},{"id":"RUT","name":"路得記","chapters":4,"testament":"old"},{"id":"1SA","name":"撒母耳記上","chapters":31,"testament":"old"},{"id":"2SA","name":"撒母耳記下","chapters":24,"testament":"old"},{"id":"1KI","name":"列王紀上","chapters":22,"testament":"old"},{"id":"2KI","name":"列王紀下","chapters":25,"testament":"old"},{"id":"1CH","name":"歷代志上","chapters":29,"testament":"old"},{"id":"2CH","name":"歷代志下","chapters":36,"testament":"old"},{"id":"EZR","name":"以斯拉記","chapters":10,"testament":"old"},{"id":"NEH","name":"尼希米記","chapters":13,"testament":"old"},{"id":"EST","name":"以斯帖記","chapters":10,"testament":"old"},{"id":"JOB","name":"約伯記","chapters":42,"testament":"old"},{"id":"PSA","name":"詩篇","chapters":150,"testament":"old"},{"id":"PRO","name":"箴言","chapters":31,"testament":"old"},{"id":"ECC","name":"傳道書","chapters":12,"testament":"old"},{"id":"SNG","name":"雅歌","chapters":8,"testament":"old"},{"id":"ISA","name":"以賽亞書","chapters":66,"testament":"old"},{"id":"JER","name":"耶利米書","chapters":52,"testament":"old"},{"id":"LAM","name":"耶利米哀歌","chapters":5,"testament":"old"},{"id":"EZK","name":"以西結書","chapters":48,"testament":"old"},{"id":"DAN","name":"但以理書","chapters":12,"testament":"old"},{"id":"HOS","name":"何西阿書","chapters":14,"testament":"old"},{"id":"JOL","name":"約珥書","chapters":3,"testament":"old"},{"id":"AMO","name":"阿摩司書","chapters":9,"testament":"old"},{"id":"OBA","name":"俄巴底亞書","chapters":1,"testament":"old"},{"id":"JON","name":"約拿書","chapters":4,"testament":"old"},{"id":"MIC","name":"彌迦書","chapters":7,"testament":"old"},{"id":"NAM","name":"那鴻書","chapters":3,"testament":"old"},{"id":"HAB","name":"哈巴谷書","chapters":3,"testament":"old"},{"id":"ZEP","name":"西番雅書","chapters":3,"testament":"old"},{"id":"HAG","name":"哈該書","chapters":2,"testament":"old"},{"id":"ZEC","name":"撒迦利亞書","chapters":14,"testament":"old"},{"id":"MAL","name":"瑪拉基書","chapters":4,"testament":"old"},{"id":"MAT","name":"馬太福音","chapters":28,"testament":"new"},{"id":"MRK","name":"馬可福音","chapters":16,"testament":"new"},{"id":"LUK","name":"路加福音","chapters":24,"testament":"new"},{"id":"JHN","name":"約翰福音","chapters":21,"testament":"new"},{"id":"ACT","name":"使徒行傳","chapters":28,"testament":"new"},{"id":"ROM","name":"羅馬書","chapters":16,"testament":"new"},{"id":"1CO","name":"哥林多前書","chapters":16,"testament":"new"},{"id":"2CO","name":"哥林多後書","chapters":13,"testament":"new"},{"id":"GAL","name":"加拉太書","chapters":6,"testament":"new"},{"id":"EPH","name":"以弗所書","chapters":6,"testament":"new"},{"id":"PHP","name":"腓利比書","chapters":4,"testament":"new"},{"id":"COL","name":"歌羅西書","chapters":4,"testament":"new"},{"id":"1TH","name":"帖撒羅尼迦前書","chapters":5,"testament":"new"},{"id":"2TH","name":"帖撒羅尼迦後書","chapters":3,"testament":"new"},{"id":"1TI","name":"提摩太前書","chapters":6,"testament":"new"},{"id":"2TI","name":"提摩太後書","chapters":4,"testament":"new"},{"id":"TIT","name":"提多書","chapters":3,"testament":"new"},{"id":"PHM","name":"腓利門書","chapters":1,"testament":"new"},{"id":"HEB","name":"希伯來書","chapters":13,"testament":"new"},{"id":"JAS","name":"雅各書","chapters":5,"testament":"new"},{"id":"1PE","name":"彼得前書","chapters":5,"testament":"new"},{"id":"2PE","name":"彼得後書","chapters":3,"testament":"new"},{"id":"1JN","name":"約翰一書","chapters":5,"testament":"new"},{"id":"2JN","name":"約翰二書","chapters":1,"testament":"new"},{"id":"3JN","name":"約翰三書","chapters":1,"testament":"new"},{"id":"JUD","name":"猶大書","chapters":1,"testament":"new"},{"id":"REV","name":"啟示錄","chapters":22,"testament":"new"}];
+const bookSelect=document.getElementById('book');
+const chapterSelect=document.getElementById('chapter');
+const reader=document.getElementById('reader');
+const cache=new Map();
+let current={book:'GEN',chapter:1};
+let fontSize=1.08;
+try{
+  const savedSize=parseFloat(localStorage.getItem('bible-font-size'));
+  if(savedSize>=0.92&&savedSize<=1.45) fontSize=savedSize;
+}catch(e){}
+document.documentElement.style.setProperty('--fs',fontSize+'rem');
+
+for(const [testament,label] of [['old','舊約'],['new','新約']]){
+  const group=document.createElement('optgroup');
+  group.label=label;
+  for(const book of BOOKS.filter(b=>b.testament===testament)){
+    const option=document.createElement('option');
+    option.value=book.id;
+    option.textContent=book.name;
+    group.appendChild(option);
+  }
+  bookSelect.appendChild(group);
+}
+const bookById=id=>BOOKS.find(b=>b.id===id);
+const chapterUnit=id=>id==='PSA'?'篇':'章';
+const esc=s=>s.replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function fillChapters(book,selected){
+  chapterSelect.innerHTML='';
+  for(let i=1;i<=book.chapters;i++){
+    const option=document.createElement('option');
+    option.value=i;
+    option.textContent=`第 ${i} ${chapterUnit(book.id)}`;
+    chapterSelect.appendChild(option);
+  }
+  chapterSelect.value=selected;
+}
+function adjacent(direction){
+  const index=BOOKS.findIndex(b=>b.id===current.book);
+  const book=BOOKS[index];
+  if(direction<0){
+    if(current.chapter>1) return {book:book.id,chapter:current.chapter-1};
+    if(index===0) return null;
+    const prev=BOOKS[index-1];
+    return {book:prev.id,chapter:prev.chapters};
+  }
+  if(current.chapter<book.chapters) return {book:book.id,chapter:current.chapter+1};
+  if(index===BOOKS.length-1) return null;
+  return {book:BOOKS[index+1].id,chapter:1};
+}
+function updateNav(){
+  const prev=adjacent(-1), next=adjacent(1);
+  for(const id of ['prev','prev-bottom']) document.getElementById(id).disabled=!prev;
+  for(const id of ['next','next-bottom']) document.getElementById(id).disabled=!next;
+}
+async function loadBook(id){
+  if(!cache.has(id)){
+    const response=await fetch(`bible/${id}.json`);
+    if(!response.ok) throw new Error('load failed');
+    cache.set(id,await response.json());
+  }
+  return cache.get(id);
+}
+async function show(bookId,chapter,updateHash=true){
+  const book=bookById(bookId);
+  if(!book) return show('GEN',1,updateHash);
+  chapter=Math.min(Math.max(1,chapter),book.chapters);
+  current={book:bookId,chapter};
+  bookSelect.value=bookId;
+  fillChapters(book,chapter);
+  updateNav();
+  if(updateHash){
+    const hash=`#${bookId}/${chapter}`;
+    if(location.hash!==hash) history.replaceState(null,'',hash);
+  }
+  try{localStorage.setItem('bible-position',`${bookId}/${chapter}`);}catch(e){}
+  reader.innerHTML='<p class="status">經文載入中…</p>';
+  try{
+    const data=await loadBook(bookId);
+    if(current.book!==bookId||current.chapter!==chapter) return;
+    const verses=data.chapters[chapter-1]||[];
+    reader.innerHTML=`<h2>${esc(book.name)} 第 ${chapter} ${chapterUnit(bookId)}</h2><div class="verses">${verses.map((text,i)=>`<p class="verse"><sup>${i+1}</sup>${esc(text)}</p>`).join('')}</div>`;
+    document.title=`${book.name} 第 ${chapter} ${chapterUnit(bookId)}｜聖經`;
+  }catch(e){
+    reader.innerHTML='<p class="status">經文暫時載入失敗，請檢查網路後再試一次。</p><div class="bar" style="justify-content:center"><button id="retry" type="button">重新載入</button></div>';
+    document.getElementById('retry').onclick=()=>show(current.book,current.chapter,false);
+  }
+}
+function fromHash(){
+  const match=location.hash.match(/^#([A-Z0-9]+)\/(\d+)$/);
+  if(match&&bookById(match[1])) return {book:match[1],chapter:parseInt(match[2],10)};
+  try{
+    const saved=(localStorage.getItem('bible-position')||'').match(/^([A-Z0-9]+)\/(\d+)$/);
+    if(saved&&bookById(saved[1])) return {book:saved[1],chapter:parseInt(saved[2],10)};
+  }catch(e){}
+  return {book:'GEN',chapter:1};
+}
+bookSelect.addEventListener('change',()=>show(bookSelect.value,1));
+chapterSelect.addEventListener('change',()=>show(current.book,parseInt(chapterSelect.value,10)));
+for(const id of ['prev','prev-bottom']) document.getElementById(id).onclick=()=>{const target=adjacent(-1);if(target)show(target.book,target.chapter);};
+for(const id of ['next','next-bottom']) document.getElementById(id).onclick=()=>{const target=adjacent(1);if(target)show(target.book,target.chapter);};
+function setFont(next){
+  fontSize=Math.min(1.45,Math.max(0.92,next));
+  document.documentElement.style.setProperty('--fs',fontSize+'rem');
+  try{localStorage.setItem('bible-font-size',fontSize);}catch(e){}
+}
+document.getElementById('bigger').onclick=()=>setFont(fontSize+0.07);
+document.getElementById('smaller').onclick=()=>setFont(fontSize-0.07);
+addEventListener('hashchange',()=>{const target=fromHash();show(target.book,target.chapter,false);});
+const initial=fromHash();
+show(initial.book,initial.chapter,false);
+</script>
+</body>
+</html>
