@@ -73,6 +73,7 @@ function home(){
     <a class="bible-entry" href="bible.html"><span><strong>聖經</strong><small>繁體中文和合本全本・舊約 39 卷、新約 27 卷</small></span><span class="arrow" aria-hidden="true">→</span></a>
     <a class="bible-entry" href="patriarchs.html"><span><strong>列祖生平</strong><small>聖經知識・亞伯拉罕到約瑟</small></span><span class="arrow" aria-hidden="true">→</span></a>
     <a class="bible-entry" href="tribes.html"><span><strong>以色列 12 支派</strong><small>聖經知識・代表人物、祝福與領地</small></span><span class="arrow" aria-hidden="true">→</span></a>
+    <a class="bible-entry" href="exodus.html"><span><strong>出埃及與曠野</strong><small>聖經知識・十災、十誡與四十年</small></span><span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <div class="controls"><input type="search" id="q" placeholder="搜尋經文、主題或關鍵字，例如：路得記、瑪拉基書、hesed" value="${esc(query)}">
   <div class="filters">${["全部",...SERIES].map(s=>`<button data-f="${s}" class="${filter===s?'on':''}">${s==="全部"?"全部":`《${s}》`}</button>`).join('')}</div></div>`;
