@@ -15,7 +15,7 @@ Kevin 的每日研經筆記：每天跟著三份靈修材料讀經——《晨�
 - 《活潑的生命》9 篇（2026-12-17 ～ 2026-12-25）
 - 共 35 篇
 - 繁體中文和合本聖經全本：66 卷、1,189 章（`bible.html`），可中英對照英文 World English Bible（WEB，公共領域）
-- 聖經知識：列祖生平（`patriarchs.html`）、以色列 12 支派（`tribes.html`）、出埃及與曠野（`exodus.html`）、節期（`festivals.html`）、士師介紹（`judges.html`）、南北國君王與先知（`kings.html`）、先知重要言論（`prophets.html`）、被擄與歸回（`exile.html`）、耶穌生平與比喻（`jesus.html`）、保羅宣教路線（`paul.html`）、使徒與初代教會（`apostles.html`）
+- 聖經知識：列祖生平（`patriarchs.html`）、以色列 12 支派（`tribes.html`）、出埃及與曠野（`exodus.html`）、節期（`festivals.html`）、士師介紹（`judges.html`）、南北國君王與先知（`kings.html`）、先知重要言論（`prophets.html`）、被擄與歸回（`exile.html`）、耶穌生平與比喻（`jesus.html`）、保羅宣教路線（`paul.html`）、使徒與初代教會（`apostles.html`）、啟示錄導讀（`revelation.html`）
 
 ## 聖經知識主題清單（照聖經時間順序）
 
@@ -30,8 +30,9 @@ Kevin 的每日研經筆記：每天跟著三份靈修材料讀經——《晨�
 9. 耶穌生平與比喻（`jesus.html`）✅
 10. 保羅宣教路線（`paul.html`）✅
 11. 使徒與初代教會（`apostles.html`）✅
+12. 啟示錄導讀（`revelation.html`）✅
 
-十一個主題已全部完成。
+十二個主題已全部完成。
 
 ## 更新方式
 
