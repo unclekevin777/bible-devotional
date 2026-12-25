@@ -15,14 +15,14 @@ Kevin 的每日研經筆記：每天跟著三份靈修材料讀經——《晨�
 - 《活潑的生命》9 篇（2026-12-17 ～ 2026-12-25）
 - 共 35 篇
 - 繁體中文和合本聖經全本：66 卷、1,189 章（`bible.html`），可中英對照英文 World English Bible（WEB，公共領域）
-- 聖經知識：列祖生平（`patriarchs.html`）、以色列 12 支派（`tribes.html`）、出埃及與曠野（`exodus.html`）
+- 聖經知識：列祖生平（`patriarchs.html`）、以色列 12 支派（`tribes.html`）、出埃及與曠野（`exodus.html`）、節期（`festivals.html`）
 
 ## 聖經知識主題清單（照聖經時間順序）
 
 1. 列祖生平（`patriarchs.html`）✅
 2. 以色列 12 支派（`tribes.html`）✅
 3. 出埃及與曠野（`exodus.html`）✅
-4. 節期
+4. 節期（`festivals.html`）✅
 5. 士師介紹
 6. 南北國君王與先知並列對比
 7. 先知重要言論
